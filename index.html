@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manish weds Swati | 26 January 2027</title>
 <meta name="description" content="You are warmly invited to the wedding of Manish and Swati. Tuesday, 26 January 2027, Haldwani.">
+<meta name="theme-color" content="#7a1530">
 <meta property="og:title" content="The Wedding of Manish &amp; Swati">
 <meta property="og:description" content="You are warmly invited · 26 January 2027 · Haldwani">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -34,9 +35,6 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clam
 .rv{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
 .in .rv{opacity:1;transform:none}
 
-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px;background:rgba(255,250,240,.55);padding:10px 6px;border-radius:99px;backdrop-filter:blur(6px);border:1px solid rgba(122,21,48,.15)}
-nav a{width:10px;height:10px;border-radius:50%;background:rgba(122,21,48,.32);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s}
-nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21,48,.45)}
 #s1{background:radial-gradient(circle at 50% 35%,#fff9ec 0%,#fae5c7 62%,#f2cfa5 100%);color:#4a0f1f}
 .toran{position:absolute;top:0;left:0;width:100%;height:74px;z-index:2;pointer-events:none;opacity:.92}
 .mandala-bg{position:absolute;width:min(420px,95vw);height:min(420px,95vw);opacity:.09;pointer-events:none;z-index:1}
@@ -90,6 +88,23 @@ nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21
 .hosts-grid div:last-child{grid-column:1 / -1;margin-top:4px;color:#7a1530;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:700}
 .burst{position:fixed;pointer-events:none;z-index:99;font-size:1.2rem;animation:burstOut .9s cubic-bezier(.16,1,.3,1) forwards}
 
+.doors{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
+.door{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.25s cubic-bezier(.75,0,.25,1);background:radial-gradient(rgba(243,213,139,.12) 1.2px,transparent 1.8px) 0 0/20px 20px,linear-gradient(180deg,#8a1a35,#5a0f22)}
+.door::before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(243,213,139,.5);border-radius:8px}
+.door.l{left:0;box-shadow:inset -3px 0 0 rgba(243,213,139,.55)}
+.door.r{right:0;box-shadow:inset 3px 0 0 rgba(243,213,139,.55)}
+.doors.open{pointer-events:none}
+.doors.open .door.l{transform:translateX(-101%)}
+.doors.open .door.r{transform:translateX(101%)}
+.doors-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px;text-align:center;color:#f3d58b;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.doors.open .doors-inner{opacity:0;transform:scale(.85)}
+.doors-tag{font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+.seal{position:relative;width:132px;height:132px;margin:8px 0;border:0;border-radius:50%;display:grid;place-items:center;color:#5a0f22;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:2.6rem;line-height:1;background:radial-gradient(circle at 35% 30%,#fbe7a8,#d4a23f 58%,#8a5f14);box-shadow:0 0 0 6px rgba(243,213,139,.16),0 14px 34px rgba(0,0,0,.4),inset 0 2px 6px rgba(255,255,255,.45);animation:sealPulse 2.4s ease-in-out infinite}
+.seal::before{content:"";position:absolute;inset:-14px;border:1.5px dashed rgba(243,213,139,.55);border-radius:50%;animation:spinSlow 30s linear infinite}
+.seal i{font-size:.62em;font-weight:500;margin:0 2px}
+.doors-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;color:#fff1d0}
+.doors-cta{letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;font-size:.74rem;font-weight:700;opacity:.82}
+
 @keyframes fall{0%{transform:translateY(-20px) rotate(0deg) translateX(0)}50%{transform:translateY(50vh) rotate(260deg) translateX(18px)}100%{transform:translateY(110vh) rotate(540deg) translateX(-12px)}}
 @keyframes glow{50%{transform:scale(1.12);filter:brightness(1.15)}}
 @keyframes bob{50%{transform:translate(-50%,7px)}}
@@ -102,6 +117,7 @@ nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21
 @keyframes sway{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-4px)}}
 @keyframes floatGentle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes burstOut{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.25) rotate(180deg)}}
+@keyframes sealPulse{50%{transform:scale(1.04)}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -112,17 +128,20 @@ nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21
   .row b{min-width:82px;font-size:1.38rem}
   .count div{min-width:60px;padding:10px 4px}
   .hosts-grid{grid-template-columns:1fr}
-  nav{right:8px;padding:8px 5px}
 }
 </style>
 </head>
 <body>
-<nav aria-label="Sections">
-  <a href="#s1" aria-label="Invitation" class="on"></a>
-  <a href="#s2" aria-label="Haldi and Mehndi"></a>
-  <a href="#s3" aria-label="The Baraat"></a>
-  <a href="#s4" aria-label="Sangeet and Reception"></a>
-</nav>
+<div class="doors" id="doors" aria-label="Wedding invitation welcome screen">
+  <div class="door l"></div>
+  <div class="door r"></div>
+  <div class="doors-inner">
+    <p class="doors-tag">Together with their families</p>
+    <button class="seal" id="openInvitation" type="button" aria-label="Open invitation">M<i>&amp;</i>S</button>
+    <p class="doors-names">Manish &amp; Swati</p>
+    <p class="doors-cta">Open Invitation</p>
+  </div>
+</div>
 
 <section id="s1">
   <svg class="toran" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
@@ -150,10 +169,7 @@ nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21
   </svg>
 
   <div class="wrap">
-    <p class="rv shloka"><strong>॥ श्री गणेशाय नमः ॥</strong></p>
-    <p class="rv shloka">विघ्न हरण मंगल करण, श्री गणपति महाराज ।</p>
-    <p class="rv shloka" style="--d:.08s">प्रथम निमंत्रण आपको, पूरण करिये काज ।।</p>
-    <p class="rv tag" style="--d:.16s">Shubh Vivah</p>
+    <p class="rv tag" style="--d:.08s">Wedding Invitation</p>
       <div class="rv lamp-wrap" style="--d:.22s;width:115px;height:115px" aria-hidden="true">
       <svg viewBox="0 0 100 100" width="96" height="96" style="filter:drop-shadow(0 4px 10px rgba(184,134,43,.45))">
         <g fill="none" stroke="#9a1b34" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
@@ -200,7 +216,7 @@ nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21
       <p class="rv sub" style="--d:.18s;margin-bottom:0">Sunshine, turmeric and laughter</p>
       <div class="rv card" style="--d:.26s">
         <div class="row"><b>Date</b><span>Monday, 25 January 2027</span></div>
-        <div class="row"><b>9:00 AM</b><span>Haldi &amp; Suwal Pathai</span></div>
+        <div class="row"><b>9:00 AM</b><span>Haldi Ceremony</span></div>
         <div class="row">
           <b>Venue</b>
           <span>
@@ -353,13 +369,10 @@ nav a.on{background:#7a1530;transform:scale(1.55);box-shadow:0 0 8px rgba(122,21
 
 <script>
 const secs = document.querySelectorAll('section');
-const dots = document.querySelectorAll('nav a');
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add('in');
-      const idx = [...secs].indexOf(e.target);
-      dots.forEach((d, i) => d.classList.toggle('on', i === idx));
     }
   });
 }, { threshold: 0.22 });
@@ -386,6 +399,14 @@ for (let i = 0; i < 28; i++) {
   st.style.animationDelay = (Math.random() * 3) + 's';
   s4.appendChild(st);
 }
+
+const doors = document.getElementById('doors');
+function openInvitation() {
+  if (!doors || doors.classList.contains('open')) return;
+  doors.classList.add('open');
+  setTimeout(() => doors.remove(), 1300);
+}
+doors?.addEventListener('click', openInvitation);
 
 const target = new Date('2027-01-26T17:00:00+05:30').getTime();
 function tick() {
