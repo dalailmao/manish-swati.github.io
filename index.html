@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="door-open">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,9 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
+html.door-open{height:100%;overflow:hidden}
 body{font-family:"Nunito Sans",system-ui,sans-serif;font-size:1.05rem;line-height:1.65;color:#2b1a14;background:#fbf3e2;overflow-x:hidden}
+body.door-open{height:100%;overflow:hidden}
 section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 20px;overflow:hidden}
 .wrap{position:relative;z-index:3;width:100%;max-width:580px}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(2.5rem,9vw,3.8rem);line-height:1.08;margin-bottom:6px;letter-spacing:-.01em}
@@ -131,7 +133,7 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clam
 }
 </style>
 </head>
-<body>
+<body class="door-open">
 <div class="doors" id="doors" aria-label="Wedding invitation welcome screen">
   <div class="door l"></div>
   <div class="door r"></div>
@@ -401,12 +403,17 @@ for (let i = 0; i < 28; i++) {
 }
 
 const doors = document.getElementById('doors');
+const openInvitationButton = document.getElementById('openInvitation');
 function openInvitation() {
   if (!doors || doors.classList.contains('open')) return;
   doors.classList.add('open');
-  setTimeout(() => doors.remove(), 1300);
+  setTimeout(() => {
+    document.body.classList.remove('door-open');
+    document.documentElement.classList.remove('door-open');
+    doors.remove();
+  }, 1300);
 }
-doors?.addEventListener('click', openInvitation);
+openInvitationButton?.addEventListener('click', openInvitation);
 
 const target = new Date('2027-01-26T17:00:00+05:30').getTime();
 function tick() {
